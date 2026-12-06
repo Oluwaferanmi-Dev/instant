@@ -10,7 +10,8 @@ export default function ProviderServicesPage(){
  const [services,setServices]=useState<Service[]>([]),[userId,setUserId]=useState(""),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[show,setShow]=useState(false),[editing,setEditing]=useState<string|null>(null);
  const [form,setForm]=useState({title:"",category:"Plumbing",price:"",duration:"",description:""});
  const load=useCallback(async()=>{setLoading(true);const {data:{user}}=await supabase.auth.getUser();if(!user){setError("Please sign in again.");setLoading(false);return;}setUserId(user.id);const {data,error}=await supabase.from("provider_services").select("*").eq("provider_id",user.id).order("created_at",{ascending:false});if(error)setError(error.message);else setServices((data??[]) as Service[]);setLoading(false);},[]);
- useEffect(()=>{void load();},[load]);
+ // eslint-disable-next-line react-hooks/set-state-in-effect
+useEffect(()=>{void load();},[load]);
  const openAdd=()=>{setEditing(null);setForm({title:"",category:"Plumbing",price:"",duration:"",description:""});setShow(true);};
  const openEdit=(s:Service)=>{setEditing(s.id);setForm({title:s.title,category:s.category,price:String(s.price),duration:s.duration||"",description:s.description||""});setShow(true);};
  const save=async()=>{if(!form.title.trim()||!form.price||Number(form.price)<0){setError("Enter a service name and a valid price.");return;}setSaving(true);setError("");const payload={title:form.title.trim(),category:form.category,price:Number(form.price),duration:form.duration.trim()||null,description:form.description.trim()||null,provider_id:userId};const result=editing?await supabase.from("provider_services").update(payload).eq("id",editing).eq("provider_id",userId):await supabase.from("provider_services").insert(payload);if(result.error)setError(result.error.message);else{setShow(false);await load();}setSaving(false);};
