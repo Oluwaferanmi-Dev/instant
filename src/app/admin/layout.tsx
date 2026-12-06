@@ -23,7 +23,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <AuthGuard role="admin">
-    <div className="flex h-screen bg-[#F8F9FC] overflow-hidden">
+    <div className="flex h-dvh min-h-dvh bg-[#F5F7FB] overflow-hidden">
       <aside className="hidden lg:flex flex-col w-60 bg-white border-r border-[#E2E6F0] shrink-0">
         <div className="p-5 border-b border-[#E2E6F0]">
           <Link href="/">
@@ -92,10 +92,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </Link>
           <div className="w-8" />
         </header>
-        <div className="bg-[#0D1B3E] text-white text-xs py-2 px-4 flex items-center justify-between shrink-0">
+        <div className="bg-white text-slate-600 border-b border-slate-200 text-xs py-2 px-4 flex items-center justify-between shrink-0">
           <span className="font-medium">Admin Panel</span>
           </div>
-        <main className="flex-1 overflow-auto p-4 md:p-6">
+        <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 pb-6 sm:p-5 md:p-8 lg:p-9">
           {children}
         </main>
       </div>
