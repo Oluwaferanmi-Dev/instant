@@ -335,3 +335,40 @@ create policy instant_provider_document_delete on storage.objects for delete to 
 
 do $$ begin alter publication supabase_realtime add table public.messages; exception when duplicate_object then null; when undefined_object then null; end $$;
 do $$ begin alter publication supabase_realtime add table public.notifications; exception when duplicate_object then null; when undefined_object then null; end $$;
+
+-- Bootstrap the first administrator once, after that user has signed up.
+create or replace function public.protect_profile_privileges()
+returns trigger language plpgsql set search_path=''
+as $$
+begin
+ if (new.role is distinct from old.role or new.verified is distinct from old.verified or new.is_active is distinct from old.is_active)
+   and current_setting('app.instant_bootstrap',true) is distinct from 'true'
+   and not private.is_instant_admin() then raise exception 'Only an administrator can change role, verification, or account status';end if;
+ return new;
+end $$;
+create or replace function private.bootstrap_first_admin(p_email text)
+returns void language plpgsql security definer set search_path=''
+as $$
+declare target_id uuid;
+begin
+ if exists(select 1 from public.profiles where role='admin') then raise exception 'An administrator is already configured';end if;
+ select id into target_id from public.profiles where lower(email)=lower(trim(p_email)) and is_active=true;
+ if target_id is null then raise exception 'No active Instant account found for that email. Sign up first.';end if;
+ perform set_config('app.instant_bootstrap','true',true);
+ update public.profiles set role='admin' where id=target_id;
+end $$;
+revoke all on function private.bootstrap_first_admin(text) from public,anon,authenticated;
+
+-- Notify providers immediately when customers request a booking.
+create or replace function public.log_new_booking()
+returns trigger language plpgsql security definer set search_path=''
+as $$
+begin
+ insert into public.booking_events(booking_id,actor_id,from_status,to_status,note) values(new.id,new.customer_id,null,'pending','Booking request submitted');
+ insert into public.notifications(user_id,title,body,type,data) values(new.provider_id,'New booking request','A customer has requested your service.','booking',jsonb_build_object('booking_id',new.id,'status','pending'));
+ return new;
+end $$;
+revoke all on function public.log_new_booking() from public,anon,authenticated;
+drop trigger if exists bookings_log_new_booking on public.bookings;
+create trigger bookings_log_new_booking after insert on public.bookings for each row execute function public.log_new_booking();
+drop policy if exists "Enable insert for anonymous users" on public.waitlist;
