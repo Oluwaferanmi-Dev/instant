@@ -6,13 +6,14 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import AuthGuard from "@/components/AuthGuard";
 import { supabase } from "@/utils/supabase";
-import { LayoutDashboard, Users, ShieldCheck, Calendar, LogOut, Menu, X } from "lucide-react";
+import { LayoutDashboard, Users, ShieldCheck, Calendar, Flag, LogOut, Menu, X } from "lucide-react";
 
 const navItems = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/users", label: "Users", icon: Users },
   { href: "/admin/verifications", label: "Verifications", icon: ShieldCheck },
   { href: "/admin/bookings", label: "Bookings", icon: Calendar },
+  { href: "/admin/reports", label: "Reports", icon: Flag },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
