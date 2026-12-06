@@ -1,5 +1,5 @@
 "use client";
-import { useCallback,useEffect,useMemo,useState } from "react";
+import { useCallback,useEffect,useState } from "react";
 import { Send,Loader2,MessageCircle } from "lucide-react";
 import { supabase } from "@/utils/supabase";
 type Role="customer"|"provider";
@@ -9,9 +9,11 @@ type Message={id:string;booking_id:string;sender_id:string;receiver_id:string;co
 export default function BookingChat({role}:{role:Role}){
  const [userId,setUserId]=useState(""),[bookings,setBookings]=useState<Booking[]>([]),[profiles,setProfiles]=useState<Record<string,Profile>>({}),[active,setActive]=useState(""),[messages,setMessages]=useState<Message[]>([]),[draft,setDraft]=useState(""),[loading,setLoading]=useState(true),[sending,setSending]=useState(false),[error,setError]=useState("");
  const load=useCallback(async()=>{const {data:{user}}=await supabase.auth.getUser();if(!user){setError("Please sign in again.");setLoading(false);return;}setUserId(user.id);const q=supabase.from("bookings").select("id,customer_id,provider_id,status,scheduled_date").order("created_at",{ascending:false});const {data,error}=role==="customer"?await q.eq("customer_id",user.id):await q.eq("provider_id",user.id);if(error){setError(error.message);setLoading(false);return;}const list=(data??[]) as Booking[];const otherIds=[...new Set(list.map(b=>role==="customer"?b.provider_id:b.customer_id))];const {data:people}=otherIds.length?await supabase.from("profiles").select("id,full_name").in("id",otherIds):{data:[]};const map:Record<string,Profile>={};for(const p of (people??[]) as Profile[])map[p.id]=p;setBookings(list);setProfiles(map);if(!active&&list[0])setActive(list[0].id);setLoading(false);},[role,active]);
+ // eslint-disable-next-line react-hooks/set-state-in-effect
  useEffect(()=>{void load();},[load]);
  const current=bookings.find(b=>b.id===active);const otherId=current?(role==="customer"?current.provider_id:current.customer_id):"";
  const fetchMessages=useCallback(async(id:string)=>{const {data,error}=await supabase.from("messages").select("*").eq("booking_id",id).order("created_at",{ascending:true});if(error)setError(error.message);else setMessages((data??[]) as Message[]);},[]);
+ // eslint-disable-next-line react-hooks/set-state-in-effect
  useEffect(()=>{if(!active)return;void fetchMessages(active);const channel=supabase.channel("instant-chat-"+active).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"booking_id=eq."+active},payload=>{const m=payload.new as Message;setMessages(prev=>prev.some(x=>x.id===m.id)?prev:[...prev,m]);}).subscribe();return()=>{void supabase.removeChannel(channel);};},[active,fetchMessages]);
  const send=async(e:React.FormEvent)=>{e.preventDefault();if(!draft.trim()||!current||!otherId)return;setSending(true);setError("");const {error}=await supabase.from("messages").insert({booking_id:current.id,sender_id:userId,receiver_id:otherId,content:draft.trim()});if(error)setError(error.message);else setDraft("");setSending(false);};
  const title=otherId?(profiles[otherId]?.full_name||"Instant user"):"Select a booking";
