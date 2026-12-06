@@ -32,3 +32,8 @@ as $$ begin insert into public.notifications(user_id,title,body,type,data) value
 revoke all on function public.notify_new_review() from public,anon,authenticated;
 drop trigger if exists reviews_notify_provider on public.reviews;
 create trigger reviews_notify_provider after insert on public.reviews for each row execute function public.notify_new_review();
+
+do $$ begin
+ alter table public.profiles add constraint profiles_timezone_valid check(timezone in ('Africa/Lagos','UTC','Europe/London','America/New_York'));
+exception when duplicate_object then null; end $$;
+grant update(timezone) on public.profiles to authenticated;
