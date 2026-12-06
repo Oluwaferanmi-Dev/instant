@@ -22,7 +22,7 @@ export default function SearchPage() {
     const {data:serviceRows,error:serviceError}=await supabase.from("provider_services").select("id,provider_id,title,description,price,duration,category").eq("is_active",true).order("created_at",{ascending:false});
     if(serviceError){if(active){setError(serviceError.message);setLoading(false);}return;}
     const ids=[...new Set((serviceRows??[]).map((s:Service)=>s.provider_id))];
-    let providerMap:Record<string,Provider>={};
+    const providerMap:Record<string,Provider>={};
     if(ids.length){
       const {data:rows,error:providerError}=await supabase.from("profiles").select("id,full_name,avatar_url,bio,category,rating,review_count,coverage_area,verified").in("id",ids).eq("is_active",true);
       if(providerError){if(active){setError(providerError.message);setLoading(false);}return;}
