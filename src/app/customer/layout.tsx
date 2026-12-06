@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
+import AuthGuard from "@/components/AuthGuard";
+import { supabase } from "@/utils/supabase";
 import {
   Home, Search, Calendar, MessageSquare, Bell, User, Menu, X, LogOut
 } from "lucide-react";
@@ -23,6 +25,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
   const router = useRouter();
 
   return (
+    <AuthGuard role="customer">
     <div className="flex h-screen bg-[#F8F9FC] overflow-hidden">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex flex-col w-64 bg-white border-r border-[#E2E6F0] shrink-0">
@@ -61,7 +64,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
             </div>
           </div>
           <button
-            onClick={() => router.push("/")}
+            onClick={async () => { await supabase.auth.signOut(); router.replace("/login"); }}
             className="flex items-center gap-3 px-3 py-2 rounded-[10px] text-sm text-[#565E74] hover:text-[#DC2626] hover:bg-red-50 w-full transition-colors"
           >
             <LogOut size={16} />
@@ -163,5 +166,6 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
         </nav>
       </div>
     </div>
+    </AuthGuard>
   );
 }
