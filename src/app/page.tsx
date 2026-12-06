@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { supabase } from "@/utils/supabase";
-import { ArrowRight, ArrowUpRight, BadgeCheck, CalendarCheck, Check, ChevronRight, Clock3, House, Paintbrush, PlugZap, Search, ShieldCheck, Sparkles, Wrench, Star, Users, WashingMachine } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, CalendarCheck, Check, ChevronRight, House, Paintbrush, PlugZap, Search, ShieldCheck, Sparkles, Wrench, Users, WashingMachine } from "lucide-react";
 
 const categories = [
   { name: "Plumbing", detail: "Leaks, fittings & repairs", icon: Wrench },
