@@ -91,7 +91,7 @@ const terms = [
     title: '7. No Warranties',
     content: (
       <>
-        <p>This website is provided for informational purposes on an "as is" and "as available" basis.</p>
+        <p>This website is provided for informational purposes on an &quot;as is&quot; and &quot;as available&quot; basis.</p>
         <p className="mt-3">We make no warranties regarding:</p>
         <ul className="list-disc pl-6 space-y-1 mt-2">
           <li>The availability of future services.</li>

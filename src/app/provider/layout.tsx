@@ -4,9 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
+import AuthGuard from "@/components/AuthGuard";
+import { supabase } from "@/utils/supabase";
 import {
   LayoutDashboard, Inbox, Wrench, MessageSquare,
-  DollarSign, Settings, Menu, X, LogOut
+  DollarSign, Settings, Bell, Menu, X, LogOut
 } from "lucide-react";
 
 const navItems = [
@@ -14,6 +16,7 @@ const navItems = [
   { href: "/provider/requests", label: "Requests", icon: Inbox },
   { href: "/provider/services", label: "Services", icon: Wrench },
   { href: "/provider/messages", label: "Messages", icon: MessageSquare },
+  { href: "/provider/notifications", label: "Notifications", icon: Bell },
   { href: "/provider/earnings", label: "Earnings", icon: DollarSign },
   { href: "/provider/settings", label: "Settings", icon: Settings },
 ];
@@ -24,6 +27,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
   const router = useRouter();
 
   return (
+    <AuthGuard role="provider">
     <div className="flex h-screen bg-[#F8F9FC] overflow-hidden">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex flex-col w-64 bg-[#0D1B3E] shrink-0">
@@ -35,13 +39,13 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
         <div className="px-4 py-3 border-b border-white/10">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#004117] to-[#16A34A] flex items-center justify-center text-white text-xs font-bold">
-              MP
+              SP
             </div>
             <div>
-              <p className="text-sm font-semibold text-white">Mike&apos;s Plumbing</p>
+              <p className="text-sm font-semibold text-white">Provider account</p>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
-                <span className="text-xs text-green-400 font-medium">Verified</span>
+                <span className="text-xs text-green-400 font-medium">Profile settings</span>
               </div>
             </div>
           </div>
@@ -67,7 +71,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
         </nav>
         <div className="p-4 border-t border-white/10">
           <button
-            onClick={() => router.push("/")}
+            onClick={async () => { await supabase.auth.signOut(); router.replace("/login"); }}
             className="flex items-center gap-3 px-3 py-2 rounded-[10px] text-sm text-white/50 hover:text-white/80 w-full transition-colors"
           >
             <LogOut size={16} />
@@ -126,15 +130,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
         {/* Role switcher banner */}
         <div className="bg-[#004117] text-white text-xs py-2 px-4 flex items-center justify-between shrink-0">
           <span className="font-medium">Provider View</span>
-          <div className="flex gap-4">
-            <Link href="/customer" className="underline underline-offset-2 hover:no-underline opacity-80 hover:opacity-100">
-              Switch to Customer
-            </Link>
-            <Link href="/admin" className="underline underline-offset-2 hover:no-underline opacity-80 hover:opacity-100">
-              Admin
-            </Link>
           </div>
-        </div>
 
         <main className="flex-1 overflow-auto p-4 md:p-6">
           {children}
@@ -160,5 +156,6 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
         </nav>
       </div>
     </div>
+    </AuthGuard>
   );
 }

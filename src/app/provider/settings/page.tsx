@@ -1,122 +1,17 @@
 "use client";
-
-import { useState } from "react";
-import { ChevronRight, Camera, CheckCircle } from "lucide-react";
-
-const sections = ["Business info", "Services", "Service area", "Verification", "Payout", "Notifications", "Security"];
-
-export default function ProviderSettingsPage() {
-  const [active, setActive] = useState("Business info");
-  const [saved, setSaved] = useState(false);
-
-  const handleSave = () => { setSaved(true); setTimeout(() => setSaved(false), 2000); };
-
-  return (
-    <div className="max-w-4xl mx-auto px-4 md:px-6 py-8">
-      <h1 className="text-2xl font-extrabold text-[#0D1B3E] mb-6">Settings</h1>
-      <div className="flex gap-6 flex-col lg:flex-row">
-        {/* Nav */}
-        <div className="lg:w-56 shrink-0">
-          <div className="bg-white rounded-[16px] border border-[#E2E6F0] overflow-hidden">
-            {sections.map((s) => (
-              <button
-                key={s}
-                onClick={() => setActive(s)}
-                className={`w-full flex items-center justify-between px-4 py-3.5 text-sm font-medium border-b border-[#F8F9FC] last:border-0 transition-colors ${
-                  active === s ? "bg-[#0D1B3E] text-white" : "text-[#565E74] hover:bg-[#F8F9FC]"
-                }`}
-              >
-                {s}
-                <ChevronRight size={14} />
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex-1">
-          {active === "Business info" && (
-            <div className="bg-white rounded-[16px] border border-[#E2E6F0] p-6 shadow-sm">
-              <h2 className="font-bold text-[#0D1B3E] mb-5">Business information</h2>
-              <div className="flex items-center gap-5 mb-6">
-                <div className="relative">
-                  <div className="w-16 h-16 rounded-[14px] bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white text-xl font-bold">
-                    MP
-                  </div>
-                  <button className="absolute -bottom-1 -right-1 w-6 h-6 bg-white border border-[#E2E6F0] rounded-full flex items-center justify-center shadow-sm">
-                    <Camera size={12} className="text-[#565E74]" />
-                  </button>
-                </div>
-                <div>
-                  <p className="font-bold text-[#0D1B3E]">Mike&apos;s Plumbing</p>
-                  <div className="flex items-center gap-1.5 mt-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
-                    <span className="text-xs text-[#004117] font-medium">Verified Provider</span>
-                  </div>
-                </div>
-              </div>
-              <div className="space-y-4">
-                {[
-                  { label: "Business name", val: "Mike's Plumbing" },
-                  { label: "Your name", val: "Mike Johnson" },
-                  { label: "Email address", val: "mike@mikesplumbing.com" },
-                  { label: "Phone number", val: "+1 (512) 555-0182" },
-                ].map(({ label, val }) => (
-                  <div key={label}>
-                    <label className="block text-sm font-semibold text-[#0D1B3E] mb-1.5">{label}</label>
-                    <input defaultValue={val} type="text" className="w-full border border-[#E2E6F0] rounded-[10px] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#002B95] focus:ring-2 focus:ring-[#002B95]/10 transition-all" />
-                  </div>
-                ))}
-                <div>
-                  <label className="block text-sm font-semibold text-[#0D1B3E] mb-1.5">Business bio</label>
-                  <textarea
-                    defaultValue="Licensed master plumber with 12+ years of experience in the Austin metro area."
-                    rows={3}
-                    className="w-full border border-[#E2E6F0] rounded-[10px] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#002B95] focus:ring-2 focus:ring-[#002B95]/10 transition-all resize-none"
-                  />
-                </div>
-                <button onClick={handleSave} className={`px-6 py-2.5 rounded-[10px] font-semibold text-sm transition-all text-white ${saved ? "bg-green-500" : "bg-[#002B95] hover:bg-[#001B63]"}`}>
-                  {saved ? "Saved!" : "Save changes"}
-                </button>
-              </div>
-            </div>
-          )}
-
-          {active === "Verification" && (
-            <div className="bg-white rounded-[16px] border border-[#E2E6F0] p-6 shadow-sm">
-              <h2 className="font-bold text-[#0D1B3E] mb-5">Provider verification</h2>
-              <div className="flex items-center gap-4 p-5 bg-[#ECFDF5] rounded-[14px] mb-5">
-                <CheckCircle size={28} className="text-[#004117] shrink-0" />
-                <div>
-                  <p className="font-bold text-[#004117] text-lg">✓ Verified Provider</p>
-                  <p className="text-sm text-[#004117]/70 mt-0.5">Your account was verified on Aug 15, 2026</p>
-                </div>
-              </div>
-              <div className="space-y-3">
-                {[
-                  { label: "Identity verification", done: true },
-                  { label: "License check", done: true },
-                  { label: "Insurance verification", done: true },
-                  { label: "Background screening", done: true },
-                ].map(({ label, done }) => (
-                  <div key={label} className="flex items-center gap-3 text-sm">
-                    <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${done ? "bg-[#004117]" : "bg-[#E2E6F0]"}`}>
-                      {done && <CheckCircle size={12} className="text-white" />}
-                    </div>
-                    <span className={done ? "text-[#0D1B3E] font-medium" : "text-[#9EA6BE]"}>{label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {!["Business info", "Verification"].includes(active) && (
-            <div className="bg-white rounded-[16px] border border-[#E2E6F0] p-6 shadow-sm">
-              <h2 className="font-bold text-[#0D1B3E] mb-2">{active}</h2>
-              <p className="text-sm text-[#9EA6BE]">Settings for {active} will appear here.</p>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  );
+import {useEffect,useState} from "react";import {Save,Upload,Loader2} from "lucide-react";import {supabase} from "@/utils/supabase";
+type Profile={full_name:string|null;phone:string|null;bio:string|null;category:string|null;hourly_rate:number|null;coverage_area:string|null;timezone:string;};
+type Availability={id:string;weekday:number;start_time:string;end_time:string;is_available:boolean;};
+const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+export default function ProviderSettingsPage(){const [uid,setUid]=useState(""),[profile,setProfile]=useState<Profile>({full_name:"",phone:"",bio:"",category:"",hourly_rate:null,coverage_area:"",timezone:"Africa/Lagos"}),[availability,setAvailability]=useState<Availability[]>([]),[weekday,setWeekday]=useState(1),[start,setStart]=useState("09:00"),[end,setEnd]=useState("17:00"),[file,setFile]=useState<File|null>(null),[docType,setDocType]=useState("Identity document"),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[message,setMessage]=useState("");
+useEffect(()=>{let alive=true;(async()=>{const {data:{user}}=await supabase.auth.getUser();if(!user)return;setUid(user.id);const [p,contact,a]=await Promise.all([supabase.from("profiles").select("full_name,bio,category,hourly_rate,coverage_area,timezone").eq("id",user.id).maybeSingle(),supabase.from("profile_contacts").select("phone").eq("user_id",user.id).maybeSingle(),supabase.from("provider_availability").select("*").eq("provider_id",user.id).order("weekday")]);if(alive){if(p.data)setProfile({...p.data,phone:contact.data?.phone||""} as Profile);setAvailability((a.data??[]) as Availability[]);setLoading(false);}})();return()=>{alive=false;};},[]);
+const save=async()=>{setSaving(true);setMessage("");const {phone,...publicProfile}=profile;const [profileResult,contactResult]=await Promise.all([supabase.from("profiles").update({...publicProfile,hourly_rate:profile.hourly_rate===null?null:Number(profile.hourly_rate)}).eq("id",uid),supabase.from("profile_contacts").update({phone}).eq("user_id",uid)]);setMessage(profileResult.error?profileResult.error.message:contactResult.error?contactResult.error.message:"Profile saved.");setSaving(false);};
+const addAvailability=async()=>{setMessage("");const {data,error}=await supabase.from("provider_availability").insert({provider_id:uid,weekday,start_time:start,end_time:end,is_available:true}).select("*").single();if(error)setMessage(error.message);else setAvailability(prev=>[...prev,data as Availability].sort((a,b)=>a.weekday-b.weekday));};
+const removeAvailability=async(id:string)=>{const {error}=await supabase.from("provider_availability").delete().eq("id",id);if(error)setMessage(error.message);else setAvailability(prev=>prev.filter(a=>a.id!==id));};
+const upload=async()=>{if(!file){setMessage("Choose a document first.");return;}setSaving(true);setMessage("");const ext=file.name.split(".").pop()?.toLowerCase()||"pdf";const path=uid+"/"+crypto.randomUUID()+"."+ext;const {error:uploadError}=await supabase.storage.from("provider-documents").upload(path,file,{contentType:file.type,upsert:false});if(uploadError){setMessage(uploadError.message);setSaving(false);return;}const {error}=await supabase.from("provider_verifications").insert({provider_id:uid,document_type:docType,document_url:path,status:"pending"});if(error)setMessage(error.message);else{setMessage("Document submitted for review.");setFile(null);}setSaving(false);};
+if(loading)return <div className="py-16 flex justify-center"><Loader2 className="animate-spin"/></div>;
+return <div className="max-w-3xl mx-auto space-y-6"><div><h1 className="text-2xl font-extrabold text-[#0D1B3E]">Provider settings</h1><p className="text-sm text-[#565E74] mt-1">Manage your public profile, working hours and verification.</p></div>{message&&<p className="bg-blue-50 text-blue-800 p-3 rounded-xl text-sm">{message}</p>}
+<section className="bg-white border rounded-2xl p-6"><h2 className="font-bold mb-4">Business profile</h2><div className="grid sm:grid-cols-2 gap-4">{([["full_name","Display / business name"],["phone","Phone number"],["category","Primary category"],["coverage_area","Service area"],["hourly_rate","Starting price (₦)"]] as const).map(([key,label])=><label key={key} className="text-sm font-semibold">{label}<input value={profile[key]??""} type={key==="hourly_rate"?"number":"text"} onChange={e=>setProfile(p=>({...p,[key]:key==="hourly_rate"?(e.target.value===""?null:Number(e.target.value)):e.target.value}))} className="mt-1 w-full border rounded-lg p-3 font-normal"/></label>)}</div><label className="block text-sm font-semibold mt-4">Time zone<select value={profile.timezone||"Africa/Lagos"} onChange={e=>setProfile(p=>({...p,timezone:e.target.value}))} className="mt-1 w-full border rounded-lg p-3 font-normal"><option value="Africa/Lagos">Africa/Lagos (WAT)</option><option value="UTC">UTC</option><option value="Europe/London">Europe/London</option><option value="America/New_York">America/New_York</option></select></label><label className="block text-sm font-semibold mt-4">About your service<textarea rows={4} value={profile.bio||""} onChange={e=>setProfile(p=>({...p,bio:e.target.value}))} className="mt-1 w-full border rounded-lg p-3 font-normal"/></label><button disabled={saving} onClick={()=>void save()} className="mt-4 bg-[#004117] text-white rounded-xl px-5 py-3 text-sm font-bold"><Save size={15} className="inline mr-2"/>Save profile</button></section>
+<section className="bg-white border rounded-2xl p-6"><h2 className="font-bold mb-1">Availability</h2><p className="text-xs text-[#565E74] mb-4">Add the times you normally accept bookings.</p><div className="grid grid-cols-3 gap-2"><select value={weekday} onChange={e=>setWeekday(Number(e.target.value))} className="border rounded-lg p-2 text-sm">{days.map((d,i)=><option key={d} value={i}>{d}</option>)}</select><input type="time" value={start} onChange={e=>setStart(e.target.value)} className="border rounded-lg p-2 text-sm"/><input type="time" value={end} onChange={e=>setEnd(e.target.value)} className="border rounded-lg p-2 text-sm"/></div><button onClick={()=>void addAvailability()} className="mt-3 bg-[#0D1B3E] text-white rounded-lg px-4 py-2 text-sm font-bold">Add hours</button><div className="mt-4 space-y-2">{availability.map(a=><div key={a.id} className="flex justify-between items-center bg-[#F8F9FC] rounded-lg p-3 text-sm"><span>{days[a.weekday]} · {a.start_time.slice(0,5)}–{a.end_time.slice(0,5)}</span><button onClick={()=>void removeAvailability(a.id)} className="text-red-600 text-xs font-semibold">Remove</button></div>)}</div></section>
+<section className="bg-white border rounded-2xl p-6"><h2 className="font-bold mb-1">Verification documents</h2><p className="text-xs text-[#565E74] mb-4">Upload a clear ID or professional licence. Documents are private and visible only to you and Instant admins.</p><select value={docType} onChange={e=>setDocType(e.target.value)} className="w-full border rounded-lg p-3 text-sm mb-3"><option>Identity document</option><option>Professional licence</option><option>Business registration</option><option>Other supporting document</option></select><input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e=>setFile(e.target.files?.[0]||null)} className="block w-full text-sm"/><button disabled={saving||!file} onClick={()=>void upload()} className="mt-4 bg-[#002B95] text-white rounded-xl px-5 py-3 text-sm font-bold disabled:opacity-50"><Upload size={15} className="inline mr-2"/>Submit document</button></section></div>;
 }

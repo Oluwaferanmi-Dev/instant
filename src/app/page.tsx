@@ -49,7 +49,7 @@ export default function Home() {
               {/* Hero Text */}
               <div className="lg:col-span-6 text-center lg:text-left mb-12 lg:mb-0">
                 <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary-light text-primary text-xs font-semibold uppercase tracking-wider mb-6">
-                  Coming Soon
+                  MVP V1 · Early access
                 </div>
                 <h1 className="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl lg:leading-tight mb-6">
                   Compare local service providers <span className="text-primary">in minutes.</span>
@@ -77,7 +77,7 @@ export default function Home() {
                     <img alt="" className="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTTojjHiT21kyteATZkUrDvxCEM9hm6NqPAcHax84wDvAy5baYFbJV4Gzq__dbBeGzs0DzQYCpDLiR12KgUoFWc3I9E-kIXViWh0CAVCjcmN4OLK9qIRwg-ZubLTwhYVP_Nlj4t7hOUbY7ENm9S9pNwYO7dkVJ3gYCI4b2NGdg56zxd-U9ANX6fUISa7C1oueRB7NXvd0hH1LBnzHrbf-cWFfbpupchNEgGp-0-Ca_ZpHaxacWjFi7KgiEoM9TJ7B8YAYsS0MDPaw"/>
                     <img alt="" className="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFWRGD2E7VPupKnIKIgs9hOkN5QSPclhm2o0TqCddna7B_rwP-ZJK6mwsY1nrKYAqHc4-fbg8bbfHIus05fcXAWTcA4Jrw94fCdEMzpp133r-_8dqtd7ys5KeLjlmWo0pYbASl-03ctR4vAZ7O5lyRhzHPrQC6rQNGcZel7G6b1uISVIth1Ckw5K3xbo8sM31ml86L4U8Su8C-PCvh3aozVEBSl0Ba8BqLd2qI0xfx3POEg6zRHuls0XOUWVAcP_wlwpdZiYiCF7E"/>
                   </div>
-                  <p className="text-sm text-gray-600 font-medium">Join 250+ others waiting for Instant</p>
+                  <p className="text-sm text-gray-600 font-medium">Explore local services and create your account</p>
                 </div>
               </div>
               
@@ -107,14 +107,14 @@ export default function Home() {
                       </div>
                       <div className="flex items-center gap-1 mt-2 text-xs text-gray-500">
                         <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path></svg>
-                        Boston, Massachusetts
+                        Your neighbourhood
                       </div>
                     </div>
                     
                     {/* App Providers List */}
                     <div className="px-4 bg-gray-50 h-full pt-4 rounded-t-3xl">
                       <div className="flex justify-between items-center mb-4">
-                        <h4 className="font-bold text-xs">Top Rated Providers</h4>
+                        <h4 className="font-bold text-xs">Service providers</h4>
                         <Link href="#" className="text-primary text-[10px] font-medium">See all</Link>
                       </div>
                       
@@ -122,15 +122,15 @@ export default function Home() {
                       <div className="bg-white p-3 rounded-xl shadow-sm mb-3 flex gap-3 items-center">
                         <img alt="Provider" className="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtOEAberczKxx6h5oAf84yFOFR_5BAEJHUmIbncUWa76RtSv8nfdIyYpE5xY8HqWxWEyhsGEFLJoD0TKTIB36CEQYQR2wJhvTqyNnRyOQgT-dbzozDpOnfZY9KnRWyYvb49UX5NfUkh-uPbtkLmCsyjC5mZBLg-aP8fwoy37gNGNdsi82IAJzrMsOPHEsIK1Aii5TMX3kwNjG00hQ-xa-BAdQto5qDDQudgDowsrgFQUMlxdC5LjxiNALcr9yDknJoEAfDESeylVs"/>
                         <div className="flex-1">
-                          <h5 className="text-xs font-bold">Excellent Plumbing</h5>
+                          <h5 className="text-xs font-bold">Plumbing professional</h5>
                           <p className="text-[10px] text-gray-500">Plumbing Services</p>
                           <div className="flex items-center gap-1 mt-1">
                             <span className="text-yellow-400 text-[10px]">★★★★★</span>
-                            <span className="text-[10px] text-gray-500">4.8 (128)</span>
+                            <span className="text-[10px] text-gray-500">Customer reviews</span>
                           </div>
                         </div>
                         <div className="text-right">
-                          <span className="text-[10px] text-gray-500 block">From $150</span>
+                          <span className="text-[10px] text-gray-500 block">View prices in ₦</span>
                         </div>
                       </div>
                       
@@ -146,7 +146,7 @@ export default function Home() {
                           </div>
                         </div>
                         <div className="text-right">
-                          <span className="text-[10px] text-gray-500 block">From $120</span>
+                          <span className="text-[10px] text-gray-500 block">View prices in ₦</span>
                         </div>
                       </div>
                       
@@ -162,7 +162,7 @@ export default function Home() {
                           </div>
                         </div>
                         <div className="text-right">
-                          <span className="text-[10px] text-gray-500 block">From $100</span>
+                          <span className="text-[10px] text-gray-500 block">View prices in ₦</span>
                         </div>
                       </div>
                       

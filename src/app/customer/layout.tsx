@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
+import AuthGuard from "@/components/AuthGuard";
+import { supabase } from "@/utils/supabase";
 import {
   Home, Search, Calendar, MessageSquare, Bell, User, Menu, X, LogOut
 } from "lucide-react";
@@ -11,7 +13,7 @@ import {
 const navItems = [
   { href: "/customer", label: "Home", icon: Home },
   { href: "/customer/search", label: "Search", icon: Search },
-  { href: "/customer/booking/bk001", label: "Bookings", icon: Calendar },
+  { href: "/customer/bookings", label: "Bookings", icon: Calendar },
   { href: "/customer/messages", label: "Messages", icon: MessageSquare },
   { href: "/customer/notifications", label: "Notifications", icon: Bell },
   { href: "/customer/settings", label: "Profile", icon: User },
@@ -23,6 +25,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
   const router = useRouter();
 
   return (
+    <AuthGuard role="customer">
     <div className="flex h-screen bg-[#F8F9FC] overflow-hidden">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex flex-col w-64 bg-white border-r border-[#E2E6F0] shrink-0">
@@ -53,15 +56,15 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
         <div className="p-4 border-t border-[#E2E6F0]">
           <div className="flex items-center gap-3 px-3 py-2.5 mb-1">
             <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#002B95] to-[#3B5FD4] flex items-center justify-center text-white text-xs font-bold">
-              JD
+              IM
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-[#0D1B3E] truncate">Jane Doe</p>
-              <p className="text-xs text-[#565E74] truncate">jane@email.com</p>
+              <p className="text-sm font-semibold text-[#0D1B3E] truncate">Your account</p>
+              <p className="text-xs text-[#565E74] truncate">Signed in member</p>
             </div>
           </div>
           <button
-            onClick={() => router.push("/")}
+            onClick={async () => { await supabase.auth.signOut(); router.replace("/login"); }}
             className="flex items-center gap-3 px-3 py-2 rounded-[10px] text-sm text-[#565E74] hover:text-[#DC2626] hover:bg-red-50 w-full transition-colors"
           >
             <LogOut size={16} />
@@ -102,7 +105,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
               })}
             </nav>
             <div className="p-4 border-t border-[#E2E6F0]">
-              <button onClick={() => router.push("/")} className="flex items-center gap-3 px-3 py-2 text-sm text-[#565E74] hover:text-[#DC2626] w-full">
+              <button onClick={async () => { await supabase.auth.signOut(); router.replace("/login"); }} className="flex items-center gap-3 px-3 py-2 text-sm text-[#565E74] hover:text-[#DC2626] w-full">
                 <LogOut size={16} /> Sign out
               </button>
             </div>
@@ -129,15 +132,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
         {/* Role switcher banner */}
         <div className="bg-[#002B95] text-white text-xs py-2 px-4 flex items-center justify-between shrink-0">
           <span className="font-medium">Customer View</span>
-          <div className="flex gap-4">
-            <Link href="/provider" className="underline underline-offset-2 hover:no-underline opacity-80 hover:opacity-100">
-              Switch to Provider
-            </Link>
-            <Link href="/admin" className="underline underline-offset-2 hover:no-underline opacity-80 hover:opacity-100">
-              Admin
-            </Link>
           </div>
-        </div>
 
         <main className="flex-1 overflow-auto p-4 md:p-6">
           {children}
@@ -163,5 +158,6 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
         </nav>
       </div>
     </div>
+    </AuthGuard>
   );
 }
