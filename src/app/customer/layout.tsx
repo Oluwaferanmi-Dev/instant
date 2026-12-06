@@ -13,7 +13,7 @@ import {
 const navItems = [
   { href: "/customer", label: "Home", icon: Home },
   { href: "/customer/search", label: "Search", icon: Search },
-  { href: "/customer/booking/bk001", label: "Bookings", icon: Calendar },
+  { href: "/customer/bookings", label: "Bookings", icon: Calendar },
   { href: "/customer/messages", label: "Messages", icon: MessageSquare },
   { href: "/customer/notifications", label: "Notifications", icon: Bell },
   { href: "/customer/settings", label: "Profile", icon: User },
