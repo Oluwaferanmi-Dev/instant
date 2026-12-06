@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
+import AuthGuard from "@/components/AuthGuard";
+import { supabase } from "@/utils/supabase";
 import { LayoutDashboard, Users, ShieldCheck, Calendar, LogOut, Menu, X } from "lucide-react";
 
 const navItems = [
@@ -19,6 +21,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const router = useRouter();
 
   return (
+    <AuthGuard role="admin">
     <div className="flex h-screen bg-[#F8F9FC] overflow-hidden">
       <aside className="hidden lg:flex flex-col w-60 bg-white border-r border-[#E2E6F0] shrink-0">
         <div className="p-5 border-b border-[#E2E6F0]">
@@ -46,7 +49,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </nav>
         <div className="p-4 border-t border-[#E2E6F0]">
           <button
-            onClick={() => router.push("/")}
+            onClick={async () => { await supabase.auth.signOut(); router.replace("/login"); }}
             className="flex items-center gap-3 px-3 py-2 text-sm text-[#565E74] hover:text-[#DC2626] w-full rounded-[10px] hover:bg-red-50 transition-colors"
           >
             <LogOut size={16} /> Sign out
@@ -100,5 +103,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </main>
       </div>
     </div>
+    </AuthGuard>
   );
 }
