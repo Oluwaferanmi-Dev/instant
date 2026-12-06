@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
+import AuthGuard from "@/components/AuthGuard";
+import { supabase } from "@/utils/supabase";
 import {
   LayoutDashboard, Inbox, Wrench, MessageSquare,
   DollarSign, Settings, Menu, X, LogOut
@@ -24,6 +26,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
   const router = useRouter();
 
   return (
+    <AuthGuard role="provider">
     <div className="flex h-screen bg-[#F8F9FC] overflow-hidden">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex flex-col w-64 bg-[#0D1B3E] shrink-0">
@@ -67,7 +70,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
         </nav>
         <div className="p-4 border-t border-white/10">
           <button
-            onClick={() => router.push("/")}
+            onClick={async () => { await supabase.auth.signOut(); router.replace("/login"); }}
             className="flex items-center gap-3 px-3 py-2 rounded-[10px] text-sm text-white/50 hover:text-white/80 w-full transition-colors"
           >
             <LogOut size={16} />
@@ -160,5 +163,6 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
         </nav>
       </div>
     </div>
+    </AuthGuard>
   );
 }
