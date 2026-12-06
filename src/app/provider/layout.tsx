@@ -129,15 +129,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
         {/* Role switcher banner */}
         <div className="bg-[#004117] text-white text-xs py-2 px-4 flex items-center justify-between shrink-0">
           <span className="font-medium">Provider View</span>
-          <div className="flex gap-4">
-            <Link href="/customer" className="underline underline-offset-2 hover:no-underline opacity-80 hover:opacity-100">
-              Switch to Customer
-            </Link>
-            <Link href="/admin" className="underline underline-offset-2 hover:no-underline opacity-80 hover:opacity-100">
-              Admin
-            </Link>
           </div>
-        </div>
 
         <main className="flex-1 overflow-auto p-4 md:p-6">
           {children}
