@@ -156,7 +156,7 @@ const DEMO_BOOKINGS: Booking[] = [
 // --- PROVIDERS API ---
 export async function getProviders(category?: string, query?: string): Promise<Provider[]> {
   try {
-    let q = supabase.from("profiles").select("*").eq("role", "provider");
+    const q = supabase.from("profiles").select("*").eq("role", "provider");
     const { data, error } = await q;
 
     if (error || !data || data.length === 0) {
