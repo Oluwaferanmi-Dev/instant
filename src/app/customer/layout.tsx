@@ -56,11 +56,11 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
         <div className="p-4 border-t border-[#E2E6F0]">
           <div className="flex items-center gap-3 px-3 py-2.5 mb-1">
             <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#002B95] to-[#3B5FD4] flex items-center justify-center text-white text-xs font-bold">
-              JD
+              IM
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-[#0D1B3E] truncate">Jane Doe</p>
-              <p className="text-xs text-[#565E74] truncate">jane@email.com</p>
+              <p className="text-sm font-semibold text-[#0D1B3E] truncate">Your account</p>
+              <p className="text-xs text-[#565E74] truncate">Signed in member</p>
             </div>
           </div>
           <button
