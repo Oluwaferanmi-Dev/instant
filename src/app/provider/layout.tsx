@@ -16,6 +16,7 @@ const navItems = [
   { href: "/provider/requests", label: "Requests", icon: Inbox },
   { href: "/provider/services", label: "Services", icon: Wrench },
   { href: "/provider/messages", label: "Messages", icon: MessageSquare },
+  { href: "/provider/notifications", label: "Notifications", icon: Bell },
   { href: "/provider/earnings", label: "Earnings", icon: DollarSign },
   { href: "/provider/settings", label: "Settings", icon: Settings },
 ];
