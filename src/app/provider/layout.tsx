@@ -8,7 +8,7 @@ import AuthGuard from "@/components/AuthGuard";
 import { supabase } from "@/utils/supabase";
 import {
   LayoutDashboard, Inbox, Wrench, MessageSquare,
-  DollarSign, Settings, Menu, X, LogOut
+  DollarSign, Settings, Bell, Menu, X, LogOut
 } from "lucide-react";
 
 const navItems = [
