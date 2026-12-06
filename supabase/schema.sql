@@ -3,3 +3,4 @@
 -- 202612060001_instant_mvp_v1.sql creates the core schema and RLS policies.
 -- 202612060002_security_hardening.sql applies directory and column-grant hardening.
 -- 202612060003_availability_notifications.sql enforces provider hours and sends activity notifications.
+-- 202612060004_booking_integrity.sql validates booking eligibility and price snapshots.
