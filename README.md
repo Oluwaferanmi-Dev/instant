@@ -22,7 +22,7 @@ Instant V1 does not collect, escrow, split or guarantee payments. Customers arra
 
 ## Database setup
 1. Use the dedicated Supabase project INSTANT (wbusagndrewjmeahflsh). Do not use the YRDLY Supabase project.
-2. Apply supabase/migrations/202612060001_instant_mvp_v1.sql.
+2. Apply the migrations in order: 202612060001_instant_mvp_v1.sql, then 202612060002_security_hardening.sql.
 3. Create the first admin only after that person has signed up. In Supabase SQL Editor, run the statement in supabase/BOOTSTRAP_ADMIN.sql after replacing the email placeholder.
 4. Configure Supabase Auth email confirmation and Google OAuth provider settings if Google sign-in is required.
 5. Confirm the provider-documents bucket is private. The migration creates it and applies per-user/admin Storage policies.
