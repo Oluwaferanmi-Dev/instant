@@ -49,7 +49,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC] flex items-center justify-center p-4">
+    <div className="min-h-dvh bg-[#F5F7FB] flex items-center justify-center p-4 py-8">
       <div className="w-full max-w-md">
         <div className="mb-8">
           <Link href="/" className="inline-flex items-center gap-2 text-sm text-[#565E74] hover:text-[#0D1B3E] transition-colors mb-6">
@@ -60,7 +60,7 @@ export default function LoginPage() {
           <p className="text-[#565E74] text-sm">Sign in to your account to continue</p>
         </div>
 
-        <div className="bg-white rounded-[20px] border border-[#E2E6F0] p-7 shadow-sm">
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-soft sm:p-8">
           {error && (
             <div className="flex items-center gap-3 bg-red-50 border border-red-100 rounded-[10px] px-4 py-3 mb-5">
               <AlertCircle size={16} className="text-red-500 shrink-0" />
@@ -76,13 +76,13 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full border border-[#E2E6F0] rounded-[10px] px-3.5 py-2.5 text-sm text-[#0D1B3E] placeholder-[#9EA6BE] focus:outline-none focus:border-[#002B95] focus:ring-2 focus:ring-[#002B95]/10 transition-all"
+                className="w-full border border-[#E2E6F0] rounded-xl px-3.5 py-3 text-sm text-[#0D1B3E] placeholder-[#9EA6BE] focus:outline-none focus:border-[#2855B5] focus:ring-2 focus:ring-[#2855B5]/10 transition-all"
               />
             </div>
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label className="block text-sm font-semibold text-[#0D1B3E]">Password</label>
-                <Link href="/forgot-password" className="text-xs text-[#002B95] hover:text-[#001B63] font-medium">
+                <Link href="/forgot-password" className="text-xs text-[#173E9B] hover:text-[#102F79] font-medium">
                   Forgot password?
                 </Link>
               </div>
@@ -92,7 +92,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full border border-[#E2E6F0] rounded-[10px] px-3.5 py-2.5 pr-10 text-sm text-[#0D1B3E] placeholder-[#9EA6BE] focus:outline-none focus:border-[#002B95] focus:ring-2 focus:ring-[#002B95]/10 transition-all"
+                  className="w-full border border-[#E2E6F0] rounded-xl px-3.5 py-3 pr-10 text-sm text-[#0D1B3E] placeholder-[#9EA6BE] focus:outline-none focus:border-[#2855B5] focus:ring-2 focus:ring-[#2855B5]/10 transition-all"
                 />
                 <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9EA6BE] hover:text-[#565E74]">
                   {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -103,7 +103,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#002B95] hover:bg-[#001B63] disabled:opacity-60 text-white font-bold py-3 rounded-[10px] text-sm transition-colors mt-2 flex items-center justify-center gap-2"
+              className="w-full bg-[#173E9B] hover:bg-[#102F79] disabled:opacity-60 text-white font-bold py-3 rounded-[10px] text-sm transition-colors mt-2 flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
@@ -125,7 +125,7 @@ export default function LoginPage() {
 
           <button
             onClick={async () => { setError(""); const { error: oauthError } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + "/auth/callback" } }); if (oauthError) setError(oauthError.message); }}
-            className="w-full border border-[#E2E6F0] rounded-[10px] py-2.5 text-sm font-semibold text-[#0D1B3E] hover:bg-[#F8F9FC] transition-colors flex items-center justify-center gap-3"
+            className="w-full border border-[#E2E6F0] rounded-[10px] py-2.5 text-sm font-semibold text-[#0D1B3E] hover:bg-[#F5F7FB] transition-colors flex items-center justify-center gap-3"
           >
             <svg width="18" height="18" viewBox="0 0 18 18"><path d="M17.64 9.2a10.34 10.34 0 0 0-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92a8.78 8.78 0 0 0 2.68-6.62Z" fill="#4285F4"/><path d="M9 18a8.6 8.6 0 0 0 5.96-2.18l-2.92-2.26a5.43 5.43 0 0 1-8.09-2.85H.98v2.34A9 9 0 0 0 9 18Z" fill="#34A853"/><path d="M3.95 10.71a5.41 5.41 0 0 1 0-3.42V4.95H.98a9 9 0 0 0 0 8.1l2.97-2.34Z" fill="#FBBC05"/><path d="M9 3.58a4.86 4.86 0 0 1 3.44 1.35L14.5 2.87A8.64 8.64 0 0 0 9 0a9 9 0 0 0-8.02 4.95l2.97 2.34A5.36 5.36 0 0 1 9 3.58Z" fill="#EA4335"/></svg>
             Continue with Google
