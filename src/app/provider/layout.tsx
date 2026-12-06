@@ -38,13 +38,13 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
         <div className="px-4 py-3 border-b border-white/10">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#004117] to-[#16A34A] flex items-center justify-center text-white text-xs font-bold">
-              MP
+              SP
             </div>
             <div>
-              <p className="text-sm font-semibold text-white">Mike&apos;s Plumbing</p>
+              <p className="text-sm font-semibold text-white">Provider account</p>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
-                <span className="text-xs text-green-400 font-medium">Verified</span>
+                <span className="text-xs text-green-400 font-medium">Profile settings</span>
               </div>
             </div>
           </div>
