@@ -1,4 +1,5 @@
 -- Instant MVP v1 schema
--- The live, versioned database source of truth is in supabase/migrations/202612060001_instant_mvp_v1.sql
--- Apply that migration to the dedicated INSTANT Supabase project only.
+-- Apply the ordered migrations in supabase/migrations/ to the dedicated INSTANT Supabase project.
+-- 202612060001_instant_mvp_v1.sql creates the application schema and security policies.
+-- 202612060002_security_hardening.sql applies the final directory and column-grant hardening.
 -- Do not apply the original demo policies from earlier versions of this file.
