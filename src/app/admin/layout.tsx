@@ -94,11 +94,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </header>
         <div className="bg-[#0D1B3E] text-white text-xs py-2 px-4 flex items-center justify-between shrink-0">
           <span className="font-medium">Admin Panel</span>
-          <div className="flex gap-4">
-            <Link href="/customer" className="underline underline-offset-2 opacity-80 hover:opacity-100">Customer</Link>
-            <Link href="/provider" className="underline underline-offset-2 opacity-80 hover:opacity-100">Provider</Link>
           </div>
-        </div>
         <main className="flex-1 overflow-auto p-4 md:p-6">
           {children}
         </main>
