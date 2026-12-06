@@ -4,3 +4,4 @@
 -- 202612060002_security_hardening.sql applies directory and column-grant hardening.
 -- 202612060003_availability_notifications.sql enforces provider hours and sends activity notifications.
 -- 202612060004_booking_integrity.sql validates booking eligibility and price snapshots.
+-- 202612060005_foreign_key_indexes.sql adds missing FK indexes for scale.
