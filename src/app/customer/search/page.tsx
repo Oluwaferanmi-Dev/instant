@@ -17,6 +17,8 @@ export default function SearchPage() {
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState("");
 
+  useEffect(() => { const query = new URLSearchParams(window.location.search).get("q"); if (query) setTerm(query); }, []);
+
   useEffect(()=>{ let active=true; (async()=>{
     setLoading(true); setError("");
     const {data:serviceRows,error:serviceError}=await supabase.from("provider_services").select("id,provider_id,title,description,price,duration,category").eq("is_active",true).order("created_at",{ascending:false});
