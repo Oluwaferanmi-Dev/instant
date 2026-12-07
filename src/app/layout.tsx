@@ -18,8 +18,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Instant | Pro-Service Velocity",
-  description: "Connect with service professionals instantly.",
+  title: "Instant | Find local service professionals",
+  description: "Find local professionals, compare services and prices, and request bookings with Instant.",
 };
 
 export default function RootLayout({
