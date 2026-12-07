@@ -71,7 +71,7 @@ function SignupContent() {
         </Link>
         <Image src="/logo.png" alt="Instant" width={120} height={32} className="h-9 w-auto object-contain object-left mb-6" />
         <h1 className="text-2xl font-extrabold text-[#0D1B3E] mb-1">Create your account</h1>
-        <p className="text-[#565E74] text-sm">Join 12,000+ people using Instant every day</p>
+        <p className="text-[#565E74] text-sm">Create an account to find local help or offer your professional services.</p>
       </div>
 
       {step === 1 && (
