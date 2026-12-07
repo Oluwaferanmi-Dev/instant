@@ -125,8 +125,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
           </Link>
           <Link href="/customer/notifications" className="p-2 rounded-lg text-[#565E74] relative">
             <Bell size={20} />
-            <span className="absolute top-1 right-1 w-2 h-2 bg-[#002B95] rounded-full" />
-          </Link>
+            </Link>
         </header>
 
         {/* Role switcher banner */}
@@ -140,13 +139,14 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
 
         {/* Mobile bottom nav */}
         <nav className="lg:hidden flex items-center min-h-[64px] pb-[env(safe-area-inset-bottom)] bg-white border-t border-[#E2E6F0] shrink-0 z-40">
-          {navItems.map(({ href, label, icon: Icon }) => {
+          {navItems.filter(({ href }) => href !== "/customer/notifications").map(({ href, label, icon: Icon }) => {
             const isActive = pathname === href || (href !== "/customer" && pathname.startsWith(href));
             return (
               <Link
                 key={href}
                 href={href}
-                className={`flex-1 flex flex-col items-center justify-center min-h-[44px] py-1 text-[10px] font-medium transition-colors ${
+                aria-current={isActive ? "page" : undefined}
+                className={`flex-1 flex flex-col items-center justify-center min-h-[48px] py-1 text-[10px] font-medium transition-colors ${
                   isActive ? "text-[#002B95]" : "text-[#9EA6BE]"
                 }`}
               >
