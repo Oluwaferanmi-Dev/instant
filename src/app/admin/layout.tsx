@@ -23,7 +23,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <AuthGuard role="admin">
-    <div className="flex h-screen bg-[#F8F9FC] overflow-hidden">
+    <div className="flex h-dvh min-h-dvh bg-[#F5F7FB] overflow-hidden">
       <aside className="hidden lg:flex flex-col w-60 bg-white border-r border-[#E2E6F0] shrink-0">
         <div className="p-5 border-b border-[#E2E6F0]">
           <Link href="/">
@@ -31,7 +31,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </Link>
           <span className="block text-[10px] font-bold tracking-widest text-[#565E74] uppercase mt-1">Admin</span>
         </div>
-        <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+        <nav aria-label="Admin primary navigation" className="flex-1 p-4 space-y-1 overflow-y-auto">
           {navItems.map(({ href, label, icon: Icon }) => {
             const isActive = pathname === href || (href !== "/admin" && pathname.startsWith(href));
             return (
@@ -66,9 +66,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <Link href="/" onClick={() => setSidebarOpen(false)}>
                 <Image src="/logo.png" alt="Instant" width={100} height={28} className="h-6 w-auto object-contain object-left" />
               </Link>
-              <button onClick={() => setSidebarOpen(false)}><X size={20} className="text-[#565E74]" /></button>
+              <button type="button" aria-label="Close navigation" onClick={() => setSidebarOpen(false)}><X size={20} className="text-[#565E74]" /></button>
             </div>
-            <nav className="flex-1 p-4 space-y-1">
+            <nav aria-label="Admin menu navigation" className="flex-1 p-4 space-y-1">
               {navItems.map(({ href, label, icon: Icon }) => {
                 const isActive = pathname === href || (href !== "/admin" && pathname.startsWith(href));
                 return (
@@ -86,16 +86,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       <div className="flex-1 flex flex-col min-w-0 h-full">
         <header className="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-[#E2E6F0]">
-          <button onClick={() => setSidebarOpen(true)} className="p-2 text-[#565E74]"><Menu size={20} /></button>
+          <button type="button" aria-label="Open admin navigation" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(true)} className="p-2 text-[#565E74]"><Menu size={20} /></button>
           <Link href="/admin">
             <Image src="/logo.png" alt="Instant" width={80} height={24} className="h-6 w-auto object-contain" />
           </Link>
           <div className="w-8" />
         </header>
-        <div className="bg-[#0D1B3E] text-white text-xs py-2 px-4 flex items-center justify-between shrink-0">
+        <div role="region" aria-label="Admin workspace" className="bg-white text-slate-600 border-b border-slate-200 text-xs py-2 px-4 flex items-center justify-between shrink-0">
           <span className="font-medium">Admin Panel</span>
           </div>
-        <main className="flex-1 overflow-auto p-4 md:p-6">
+        <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 pb-6 sm:p-5 md:p-8 lg:p-9">
           {children}
         </main>
       </div>

@@ -1,83 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors */
-  --color-surface: #f8f9ff;
-  --color-surface-dim: #cbdbf5;
-  --color-surface-bright: #f8f9ff;
-  --color-on-surface: #0b1c30;
-  
-  --color-primary: #003dcb;
-  --color-primary-light: #eff4ff;
-  --color-on-primary: #ffffff;
-  
-  --color-secondary: #0f172a;
-  --color-on-secondary: #ffffff;
-  
-  --color-tertiary: #057a32;
-  --color-on-tertiary: #ffffff;
-  
-  --color-neutral: #64748b;
-  --color-background: #f8f9ff;
-  --color-on-background: #0b1c30;
-
-  /* Typography */
+  --color-primary: #173E9B;
+  --color-primary-light: #EEF3FF;
+  --color-secondary: #10213F;
+  --color-tertiary: #147D58;
   --font-sans: var(--font-jakarta), Arial, Helvetica, sans-serif;
-  
-  /* Radii */
-  --radius-sm: 0.125rem;
-  --radius-DEFAULT: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-  --radius-4xl: 2rem;
-  --radius-full: 9999px;
-
-  /* Spacing */
+  --radius-DEFAULT: .5rem;
+  --radius-md: .75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.75rem;
   --spacing-container-max: 1280px;
-  --spacing-gutter: 24px;
-  --spacing-margin-mobile: 16px;
-  --spacing-stack-sm: 8px;
-  --spacing-stack-md: 24px;
-  --spacing-stack-lg: 48px;
-  --spacing-stack-xl: 80px;
 }
 
-@layer utilities {
-  .shadow-soft {
-    box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.04);
-  }
-  .shadow-card {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-  }
-  .content-visibility-auto {
-    content-visibility: auto;
-    contain-intrinsic-size: 1px 500px;
-  }
-  .pb-safe {
-    padding-bottom: max(1rem, env(safe-area-inset-bottom));
-  }
-}
-
-:root {
-  --background: #ffffff;
-  --foreground: #111827; /* gray-900 */
-}
-
-/* Core Web Vitals Layout Stability & Image Protection */
-html {
-  text-rendering: optimizeSpeed;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-img, video {
-  max-width: 100%;
-  display: block;
-}
-
-/* Prevent layout shift during font or asset loading */
-button, a, input, select, textarea {
-  touch-action: manipulation;
-}
-
+:root { color-scheme: light; --background: #fff; --foreground: #10213F; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+body { min-height: 100%; background: var(--background); color: var(--foreground); text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+button, a, input, select, textarea { touch-action: manipulation; }
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 2px solid #315CC0; outline-offset: 3px; }
+::selection { background: #DCE7FF; color: #10213F; }
+.pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+.shadow-soft { box-shadow: 0 12px 36px rgba(16, 33, 63, .07); }
+.shadow-card { box-shadow: 0 2px 10px rgba(16, 33, 63, .045); }

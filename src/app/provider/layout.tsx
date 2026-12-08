@@ -28,7 +28,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
 
   return (
     <AuthGuard role="provider">
-    <div className="flex h-screen bg-[#F8F9FC] overflow-hidden">
+    <div className="flex h-dvh min-h-dvh bg-[#F5F7FB] overflow-hidden">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex flex-col w-64 bg-[#0D1B3E] shrink-0">
         <div className="p-5 border-b border-white/10 flex items-center justify-between">
@@ -50,7 +50,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
             </div>
           </div>
         </div>
-        <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+        <nav aria-label="Provider primary navigation" className="flex-1 p-4 space-y-1 overflow-y-auto">
           {navItems.map(({ href, label, icon: Icon }) => {
             const isActive = pathname === href || (href !== "/provider" && pathname.startsWith(href));
             return (
@@ -89,11 +89,11 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
               <Link href="/" onClick={() => setSidebarOpen(false)}>
                 <Image src="/logo.png" alt="Instant" width={100} height={28} className="h-7 w-auto object-contain brightness-0 invert" />
               </Link>
-              <button onClick={() => setSidebarOpen(false)} className="p-1 rounded-lg text-white/60">
+              <button type="button" aria-label="Close navigation" onClick={() => setSidebarOpen(false)} className="p-1 rounded-lg text-white/70">
                 <X size={20} />
               </button>
             </div>
-            <nav className="flex-1 p-4 space-y-1">
+            <nav aria-label="Provider menu navigation" className="flex-1 p-4 space-y-1">
               {navItems.map(({ href, label, icon: Icon }) => {
                 const isActive = pathname === href || (href !== "/provider" && pathname.startsWith(href));
                 return (
@@ -118,7 +118,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
       <div className="flex-1 flex flex-col min-w-0 h-full">
         {/* Mobile header */}
         <header className="lg:hidden flex items-center justify-between px-4 py-3 bg-[#0D1B3E]">
-          <button onClick={() => setSidebarOpen(true)} className="p-2 rounded-lg text-white/70">
+          <button type="button" aria-label="Open provider navigation" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(true)} className="p-2 rounded-lg text-white/70">
             <Menu size={20} />
           </button>
           <Link href="/provider">
@@ -128,16 +128,16 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
         </header>
 
         {/* Role switcher banner */}
-        <div className="bg-[#004117] text-white text-xs py-2 px-4 flex items-center justify-between shrink-0">
+        <div role="region" aria-label="Provider workspace" className="bg-white text-slate-600 border-b border-slate-200 text-xs py-2 px-4 flex items-center justify-between shrink-0">
           <span className="font-medium">Provider View</span>
           </div>
 
-        <main className="flex-1 overflow-auto p-4 md:p-6">
+        <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 pb-6 sm:p-5 md:p-8 lg:p-9">
           {children}
         </main>
 
         {/* Mobile bottom nav */}
-        <nav className="lg:hidden flex bg-[#0D1B3E] border-t border-white/10 shrink-0">
+        <nav aria-label="Provider bottom navigation" className="lg:hidden flex min-h-[64px] pb-[env(safe-area-inset-bottom)] bg-[#10213F] border-t border-white/10 shrink-0">
           {navItems.slice(0, 5).map(({ href, label, icon: Icon }) => {
             const isActive = pathname === href || (href !== "/provider" && pathname.startsWith(href));
             return (
@@ -145,7 +145,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
                 key={href}
                 href={href}
                 className={`flex-1 flex flex-col items-center py-2 text-[10px] font-medium transition-colors ${
-                  isActive ? "text-white" : "text-white/40"
+                  isActive ? "text-white" : "text-white/70"
                 }`}
               >
                 <Icon size={20} />

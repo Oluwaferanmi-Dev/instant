@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Search, MapPin, Star, ShieldCheck, Loader2 } from "lucide-react";
 import { supabase } from "@/utils/supabase";
@@ -9,13 +10,15 @@ type Service = { id: string; provider_id: string; title: string; description: st
 type Provider = { id: string; full_name: string | null; avatar_url: string | null; bio: string | null; category: string | null; rating: number; review_count: number; coverage_area: string | null; verified: boolean; };
 const categories = ["All","Plumbing","Electrical","Cleaning","Handyman","HVAC","Landscaping","Painting","Pest Control"];
 
-export default function SearchPage() {
-  const [term,setTerm]=useState("");
+function SearchPageContent() {
+  const searchParams = useSearchParams();
+  const [term,setTerm]=useState(() => searchParams.get("q") ?? "");
   const [category,setCategory]=useState("All");
   const [services,setServices]=useState<Service[]>([]);
   const [providers,setProviders]=useState<Record<string,Provider>>({});
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState("");
+
 
   useEffect(()=>{ let active=true; (async()=>{
     setLoading(true); setError("");
@@ -50,4 +53,9 @@ export default function SearchPage() {
       <Link href={`/customer/book/${s.id}`} className="block text-center mt-4 rounded-xl bg-[#002B95] text-white font-bold text-sm py-3 hover:bg-[#001B63]">Book this service</Link>
     </article>})}</div>}
   </div>;
+}
+
+
+export default function SearchPage() {
+  return <Suspense fallback={<div className="mx-auto max-w-6xl py-20 text-center text-sm text-[#565E74]">Loading services…</div>}><SearchPageContent /></Suspense>;
 }
