@@ -34,7 +34,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
             <Image src="/logo.png" alt="Instant" width={100} height={28} className="h-7 w-auto object-contain" />
           </Link>
         </div>
-        <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+        <nav aria-label="Customer primary navigation" className="flex-1 p-4 space-y-1 overflow-y-auto">
           {navItems.map(({ href, label, icon: Icon }) => {
             const isActive = pathname === href || (href !== "/customer" && pathname.startsWith(href));
             return (
@@ -86,7 +86,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
                 <X size={20} />
               </button>
             </div>
-            <nav className="flex-1 p-4 space-y-1">
+            <nav aria-label="Customer menu navigation" className="flex-1 p-4 space-y-1">
               {navItems.map(({ href, label, icon: Icon }) => {
                 const isActive = pathname === href || (href !== "/customer" && pathname.startsWith(href));
                 return (
@@ -138,7 +138,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
         </main>
 
         {/* Mobile bottom nav */}
-        <nav className="lg:hidden flex items-center min-h-[64px] pb-[env(safe-area-inset-bottom)] bg-white border-t border-[#E2E6F0] shrink-0 z-40">
+        <nav aria-label="Customer bottom navigation" className="lg:hidden flex items-center min-h-[64px] pb-[env(safe-area-inset-bottom)] bg-white border-t border-[#E2E6F0] shrink-0 z-40">
           {navItems.filter(({ href }) => href !== "/customer/notifications").map(({ href, label, icon: Icon }) => {
             const isActive = pathname === href || (href !== "/customer" && pathname.startsWith(href));
             return (
