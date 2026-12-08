@@ -31,7 +31,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </Link>
           <span className="block text-[10px] font-bold tracking-widest text-[#565E74] uppercase mt-1">Admin</span>
         </div>
-        <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+        <nav aria-label="Admin primary navigation" className="flex-1 p-4 space-y-1 overflow-y-auto">
           {navItems.map(({ href, label, icon: Icon }) => {
             const isActive = pathname === href || (href !== "/admin" && pathname.startsWith(href));
             return (
@@ -68,7 +68,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               </Link>
               <button type="button" aria-label="Close navigation" onClick={() => setSidebarOpen(false)}><X size={20} className="text-[#565E74]" /></button>
             </div>
-            <nav className="flex-1 p-4 space-y-1">
+            <nav aria-label="Admin menu navigation" className="flex-1 p-4 space-y-1">
               {navItems.map(({ href, label, icon: Icon }) => {
                 const isActive = pathname === href || (href !== "/admin" && pathname.startsWith(href));
                 return (
