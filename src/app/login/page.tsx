@@ -49,7 +49,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#F5F7FB] flex items-center justify-center p-4 py-8">
+    <main className="min-h-dvh bg-[#F5F7FB] flex items-center justify-center p-4 py-8">
       <div className="w-full max-w-md">
         <div className="mb-8">
           <Link href="/" className="inline-flex items-center gap-2 text-sm text-[#565E74] hover:text-[#0D1B3E] transition-colors mb-6">
@@ -88,13 +88,14 @@ export default function LoginPage() {
               </div>
               <div className="relative">
                 <input
+                  id="login-password"
                   type={showPw ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
                   className="w-full border border-[#E2E6F0] rounded-xl px-3.5 py-3 pr-10 text-sm text-[#0D1B3E] placeholder-[#9EA6BE] focus:outline-none focus:border-[#2855B5] focus:ring-2 focus:ring-[#2855B5]/10 transition-all"
                 />
-                <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9EA6BE] hover:text-[#565E74]">
+                <button type="button" aria-label={showPw ? "Hide password" : "Show password"} aria-pressed={showPw} onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#334155]">
                   {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
@@ -119,7 +120,7 @@ export default function LoginPage() {
               <div className="w-full border-t border-[#E2E6F0]" />
             </div>
             <div className="relative flex justify-center">
-              <span className="bg-white px-3 text-xs text-[#9EA6BE] font-medium">or continue with</span>
+              <span className="bg-white px-3 text-xs text-[#64748B] font-medium">or continue with</span>
             </div>
           </div>
 
@@ -139,6 +140,6 @@ export default function LoginPage() {
           </Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 }
