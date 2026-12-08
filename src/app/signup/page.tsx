@@ -164,13 +164,13 @@ function SignupContent() {
                   minLength={8}
                   className="w-full border border-[#E2E6F0] rounded-xl px-3.5 py-3 pr-10 text-sm text-[#0D1B3E] placeholder-[#9EA6BE] focus:outline-none focus:border-[#2855B5] focus:ring-2 focus:ring-[#2855B5]/10 transition-all"
                 />
-                <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9EA6BE] hover:text-[#565E74]">
+                <button type="button" aria-label={showPw ? "Hide password" : "Show password"} aria-pressed={showPw} onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#334155]">
                   {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
             </div>
 
-            <p className="text-xs text-[#9EA6BE]">
+            <p className="text-xs text-[#64748B]">
               By creating an account, you agree to our{" "}
               <Link href="/terms" className="text-[#002B95] hover:underline">Terms of Service</Link> and{" "}
               <Link href="/privacy-policy" className="text-[#002B95] hover:underline">Privacy Policy</Link>.
@@ -193,7 +193,7 @@ function SignupContent() {
 
           <div className="relative my-5">
             <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-[#E2E6F0]" /></div>
-            <div className="relative flex justify-center"><span className="bg-white px-3 text-xs text-[#9EA6BE]">or</span></div>
+            <div className="relative flex justify-center"><span className="bg-white px-3 text-xs text-[#64748B]">or</span></div>
           </div>
 
           <button
@@ -216,11 +216,11 @@ function SignupContent() {
 
 export default function SignupPage() {
   return (
-    <div className="min-h-dvh bg-[#F5F7FB] flex items-center justify-center p-4 py-8">
+    <main className="min-h-dvh bg-[#F5F7FB] flex items-center justify-center p-4 py-8">
       <Suspense fallback={<div className="text-center text-[#565E74] text-sm">Loading...</div>}>
         <SignupContent />
       </Suspense>
-    </div>
+    </main>
   );
 }
 
