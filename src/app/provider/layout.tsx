@@ -50,7 +50,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
             </div>
           </div>
         </div>
-        <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+        <nav aria-label="Provider primary navigation" className="flex-1 p-4 space-y-1 overflow-y-auto">
           {navItems.map(({ href, label, icon: Icon }) => {
             const isActive = pathname === href || (href !== "/provider" && pathname.startsWith(href));
             return (
@@ -93,7 +93,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
                 <X size={20} />
               </button>
             </div>
-            <nav className="flex-1 p-4 space-y-1">
+            <nav aria-label="Provider menu navigation" className="flex-1 p-4 space-y-1">
               {navItems.map(({ href, label, icon: Icon }) => {
                 const isActive = pathname === href || (href !== "/provider" && pathname.startsWith(href));
                 return (
@@ -137,7 +137,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
         </main>
 
         {/* Mobile bottom nav */}
-        <nav className="lg:hidden flex min-h-[64px] pb-[env(safe-area-inset-bottom)] bg-[#10213F] border-t border-white/10 shrink-0">
+        <nav aria-label="Provider bottom navigation" className="lg:hidden flex min-h-[64px] pb-[env(safe-area-inset-bottom)] bg-[#10213F] border-t border-white/10 shrink-0">
           {navItems.slice(0, 5).map(({ href, label, icon: Icon }) => {
             const isActive = pathname === href || (href !== "/provider" && pathname.startsWith(href));
             return (
