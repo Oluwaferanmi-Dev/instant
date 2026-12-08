@@ -131,9 +131,12 @@ function SignupContent() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-semibold text-[#0D1B3E] mb-1.5">Full name</label>
+              <label htmlFor="signup-name" className="block text-sm font-semibold text-[#0D1B3E] mb-1.5">Full name</label>
               <input
+                id="signup-name"
+                name="name"
                 type="text"
+                autoComplete="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name"
@@ -142,9 +145,12 @@ function SignupContent() {
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-[#0D1B3E] mb-1.5">Email address</label>
+              <label htmlFor="signup-email" className="block text-sm font-semibold text-[#0D1B3E] mb-1.5">Email address</label>
               <input
+                id="signup-email"
+                name="email"
                 type="email"
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
@@ -153,9 +159,12 @@ function SignupContent() {
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-[#0D1B3E] mb-1.5">Password</label>
+              <label htmlFor="signup-password" className="block text-sm font-semibold text-[#0D1B3E] mb-1.5">Password</label>
               <div className="relative">
                 <input
+                  id="signup-password"
+                  name="password"
+                  autoComplete="new-password"
                   type={showPw ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
