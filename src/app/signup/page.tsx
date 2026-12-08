@@ -42,6 +42,8 @@ function SignupContent() {
             full_name: name,
             role: role || "customer",
           },
+          // Keep confirmation links on the same host where signup happened.
+          emailRedirectTo: `${window.location.origin}/auth/callback`,
         },
       });
 
