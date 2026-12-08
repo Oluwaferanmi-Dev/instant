@@ -70,9 +70,13 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-semibold text-[#0D1B3E] mb-1.5">Email address</label>
+              <label htmlFor="login-email" className="block text-sm font-semibold text-[#0D1B3E] mb-1.5">Email address</label>
               <input
+                id="login-email"
+                name="email"
                 type="email"
+                autoComplete="email"
+                required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
@@ -81,7 +85,7 @@ export default function LoginPage() {
             </div>
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-sm font-semibold text-[#0D1B3E]">Password</label>
+                <label htmlFor="login-password" className="block text-sm font-semibold text-[#0D1B3E]">Password</label>
                 <Link href="/forgot-password" className="text-xs text-[#173E9B] hover:text-[#102F79] font-medium">
                   Forgot password?
                 </Link>
@@ -89,6 +93,9 @@ export default function LoginPage() {
               <div className="relative">
                 <input
                   id="login-password"
+                  name="password"
+                  autoComplete="current-password"
+                  required
                   type={showPw ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
