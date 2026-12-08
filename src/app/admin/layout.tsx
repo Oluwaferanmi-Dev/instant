@@ -66,7 +66,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <Link href="/" onClick={() => setSidebarOpen(false)}>
                 <Image src="/logo.png" alt="Instant" width={100} height={28} className="h-6 w-auto object-contain object-left" />
               </Link>
-              <button onClick={() => setSidebarOpen(false)}><X size={20} className="text-[#565E74]" /></button>
+              <button type="button" aria-label="Close navigation" onClick={() => setSidebarOpen(false)}><X size={20} className="text-[#565E74]" /></button>
             </div>
             <nav className="flex-1 p-4 space-y-1">
               {navItems.map(({ href, label, icon: Icon }) => {
@@ -86,13 +86,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       <div className="flex-1 flex flex-col min-w-0 h-full">
         <header className="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-[#E2E6F0]">
-          <button onClick={() => setSidebarOpen(true)} className="p-2 text-[#565E74]"><Menu size={20} /></button>
+          <button type="button" aria-label="Open admin navigation" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(true)} className="p-2 text-[#565E74]"><Menu size={20} /></button>
           <Link href="/admin">
             <Image src="/logo.png" alt="Instant" width={80} height={24} className="h-6 w-auto object-contain" />
           </Link>
           <div className="w-8" />
         </header>
-        <div className="bg-white text-slate-600 border-b border-slate-200 text-xs py-2 px-4 flex items-center justify-between shrink-0">
+        <div role="region" aria-label="Admin workspace" className="bg-white text-slate-600 border-b border-slate-200 text-xs py-2 px-4 flex items-center justify-between shrink-0">
           <span className="font-medium">Admin Panel</span>
           </div>
         <main className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 pb-6 sm:p-5 md:p-8 lg:p-9">
