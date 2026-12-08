@@ -89,7 +89,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
               <Link href="/" onClick={() => setSidebarOpen(false)}>
                 <Image src="/logo.png" alt="Instant" width={100} height={28} className="h-7 w-auto object-contain brightness-0 invert" />
               </Link>
-              <button onClick={() => setSidebarOpen(false)} className="p-1 rounded-lg text-white/60">
+              <button type="button" aria-label="Close navigation" onClick={() => setSidebarOpen(false)} className="p-1 rounded-lg text-white/70">
                 <X size={20} />
               </button>
             </div>
@@ -118,7 +118,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
       <div className="flex-1 flex flex-col min-w-0 h-full">
         {/* Mobile header */}
         <header className="lg:hidden flex items-center justify-between px-4 py-3 bg-[#0D1B3E]">
-          <button onClick={() => setSidebarOpen(true)} className="p-2 rounded-lg text-white/70">
+          <button type="button" aria-label="Open provider navigation" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(true)} className="p-2 rounded-lg text-white/70">
             <Menu size={20} />
           </button>
           <Link href="/provider">
@@ -128,7 +128,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
         </header>
 
         {/* Role switcher banner */}
-        <div className="bg-white text-slate-600 border-b border-slate-200 text-xs py-2 px-4 flex items-center justify-between shrink-0">
+        <div role="region" aria-label="Provider workspace" className="bg-white text-slate-600 border-b border-slate-200 text-xs py-2 px-4 flex items-center justify-between shrink-0">
           <span className="font-medium">Provider View</span>
           </div>
 
@@ -145,7 +145,7 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
                 key={href}
                 href={href}
                 className={`flex-1 flex flex-col items-center py-2 text-[10px] font-medium transition-colors ${
-                  isActive ? "text-white" : "text-white/40"
+                  isActive ? "text-white" : "text-white/70"
                 }`}
               >
                 <Icon size={20} />
