@@ -82,7 +82,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
               <Link href="/" onClick={() => setSidebarOpen(false)}>
                 <Image src="/logo.png" alt="Instant" width={100} height={28} className="h-7 w-auto object-contain" />
               </Link>
-              <button onClick={() => setSidebarOpen(false)} className="p-1 rounded-lg text-[#565E74]">
+              <button type="button" aria-label="Close navigation" onClick={() => setSidebarOpen(false)} className="p-1 rounded-lg text-[#565E74]">
                 <X size={20} />
               </button>
             </div>
@@ -117,19 +117,19 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
       <div className="flex-1 flex flex-col min-w-0 h-full">
         {/* Mobile top bar */}
         <header className="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-[#E2E6F0]">
-          <button onClick={() => setSidebarOpen(true)} className="p-2 rounded-lg text-[#565E74]">
+          <button type="button" aria-label="Open customer navigation" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(true)} className="p-2 rounded-lg text-[#565E74]">
             <Menu size={20} />
           </button>
           <Link href="/customer">
             <Image src="/logo.png" alt="Instant" width={80} height={24} className="h-6 w-auto object-contain" />
           </Link>
-          <Link href="/customer/notifications" className="p-2 rounded-lg text-[#565E74] relative">
+          <Link href="/customer/notifications" aria-label="Notifications" className="p-2 rounded-lg text-[#565E74] relative">
             <Bell size={20} />
             </Link>
         </header>
 
         {/* Role switcher banner */}
-        <div className="bg-white text-slate-600 border-b border-slate-200 text-xs py-2 px-4 flex items-center justify-between shrink-0">
+        <div role="region" aria-label="Customer workspace" className="bg-white text-slate-600 border-b border-slate-200 text-xs py-2 px-4 flex items-center justify-between shrink-0">
           <span className="font-medium">Customer View</span>
           </div>
 
@@ -147,7 +147,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
                 href={href}
                 aria-current={isActive ? "page" : undefined}
                 className={`flex-1 flex flex-col items-center justify-center min-h-[48px] py-1 text-[10px] font-medium transition-colors ${
-                  isActive ? "text-[#002B95]" : "text-[#9EA6BE]"
+                  isActive ? "text-[#002B95]" : "text-[#64748B]"
                 }`}
               >
                 <Icon size={20} />
