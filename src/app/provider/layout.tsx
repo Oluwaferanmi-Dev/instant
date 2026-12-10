@@ -8,11 +8,12 @@ import AuthGuard from "@/components/AuthGuard";
 import { supabase } from "@/utils/supabase";
 import {
   LayoutDashboard, Inbox, Wrench, MessageSquare,
-  DollarSign, Settings, Bell, Menu, X, LogOut
+  DollarSign, Settings, Bell, Menu, X, LogOut, UserRound
 } from "lucide-react";
 
 const navItems = [
   { href: "/provider", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/provider/profile", label: "My profile", icon: UserRound },
   { href: "/provider/requests", label: "Requests", icon: Inbox },
   { href: "/provider/services", label: "Services", icon: Wrench },
   { href: "/provider/messages", label: "Messages", icon: MessageSquare },
@@ -111,6 +112,16 @@ export default function ProviderLayout({ children }: { children: React.ReactNode
                 );
               })}
             </nav>
+            <div className="p-4 border-t border-white/10">
+              <button
+                type="button"
+                onClick={async () => { await supabase.auth.signOut(); router.replace("/login"); router.refresh(); }}
+                className="flex items-center gap-3 px-3 py-3 rounded-[10px] text-sm text-white/80 hover:bg-white/10 w-full transition-colors"
+              >
+                <LogOut size={16} />
+                Sign out
+              </button>
+            </div>
           </aside>
         </div>
       )}
